@@ -4377,3 +4377,11 @@ body[data-itera-open] main *,body[data-itera-open] main *::before,body[data-iter
 @keyframes inmetroGlow { 0%, 100% { opacity: .55; transform: scale(.94); } 50% { opacity: 1; transform: scale(1.06); } }
 @media (width <= 900px) { .hero-inmetro { width: 92px; top: 4%; right: 3%; } .hero-inmetro span { font-size: 9px; padding: 5px 9px; } }
 @media (prefers-reduced-motion: reduce) { .hero-inmetro, .hero-inmetro::before { animation: none; } }
+
+/* v132: no celular, "Material de Apoio" e "Idioma" fechados não reservam espaço no menu. */
+@media (width <= 900px) {
+  .materials-picker:not(.open) .materials-dropdown,
+  .language-picker:not(.open) .language-dropdown {
+    display: none;
+  }
+}
