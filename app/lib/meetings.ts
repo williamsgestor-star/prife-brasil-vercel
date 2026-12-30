@@ -79,7 +79,8 @@ export function normalizeMeetingSlug(value: string) {
 }
 
 export function meetingOriginForSlug(slug: string) {
-  return slug === "williams" ? "https://www.prife-brasil.com" : `https://${slug}.prife-brasil.com`;
+  // O endereço principal (www) está fora do ar; cada sala convida pelo próprio subdomínio.
+  return `https://${slug}.prife-brasil.com`;
 }
 
 export async function getOrCreateDailyRoom(apiKey: string, slug: string) {
