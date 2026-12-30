@@ -12,15 +12,14 @@ export const metadata: Metadata = {
     template: "%s | Prife Brasil",
   },
   description:
-    "Williams Costa Leite, distribuidor independente PRIFE no Brasil: conheça o iTeraCare e as tecnologias de bem-estar Prife e fale direto pelo WhatsApp.",
+    "Distribuidores independentes PRIFE no Brasil: conheça o iTeraCare e as tecnologias de bem-estar Prife e fale direto pelo WhatsApp.",
   applicationName: "Prife Brasil",
-  authors: [{ name: "Williams Costa Leite" }],
-  creator: "Williams Costa Leite",
+  authors: [{ name: "Prife Brasil" }],
+  creator: "Prife Brasil",
   publisher: "Prife Brasil",
   category: "Tecnologia e bem-estar",
   keywords: [
     "Prife Brasil",
-    "Williams Costa Leite",
     "tecnologias de bem-estar",
     "iTeraCare Classic Plus",
     "Vitality Energy",
@@ -49,7 +48,7 @@ export const metadata: Metadata = {
     siteName: "Prife Brasil",
     title: "Prife Brasil: iTeraCare e tecnologias de bem-estar",
     description:
-      "Conheça o iTeraCare e as tecnologias de bem-estar Prife com Williams Costa Leite, distribuidor independente PRIFE.",
+      "Conheça o iTeraCare e as tecnologias de bem-estar Prife com um distribuidor independente PRIFE.",
     images: [
       {
         url: "/og-prife-brasil.jpg",

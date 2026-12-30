@@ -1,7 +1,7 @@
 # Prife Brasil — instruções para o Claude
 
 Site e sistema da Prife Brasil (prife-brasil.com): página principal, subdomínios por empresa (tenant), painel admin, CRM, Prospector e a assistente Itera.
-Dono: Williams (WR Creative Digital). Responda sempre em português.
+Dono: Williams (WR Agência Criativa). Responda sempre em português.
 
 ## Stack
 - Next.js 16 (App Router) + React 19 + TypeScript, código em `app/`.

@@ -727,7 +727,7 @@ export default function CompanyEditor({
               <strong>{String(index + 1).padStart(2, "0")}</strong>
               <div className={styles.formGrid}>
                 <label className={styles.full}>Pergunta<input maxLength={180} value={visual.texts[`faqQuestion${index + 1}`] ?? question} onChange={(e) => updateVisualText(`faqQuestion${index + 1}`, e.target.value)} /></label>
-                <label className={styles.full}>Resposta<textarea rows={4} maxLength={900} value={visual.texts[`faqAnswer${index + 1}`] ?? answer} onChange={(e) => updateVisualText(`faqAnswer${index + 1}`, e.target.value)} /></label>
+                <label className={styles.full}>Resposta<textarea rows={4} maxLength={900} value={visual.texts[`faqAnswer${index + 1}`] ?? answer.replaceAll("Williams Costa Leite", selected.ownerName).replaceAll("Williams", selected.ownerName)} onChange={(e) => updateVisualText(`faqAnswer${index + 1}`, e.target.value)} /></label>
               </div>
             </article>)}
           </div>

@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Prife Brasil | Williams Costa Leite",
+    name: "Prife Brasil",
     short_name: "Prife Brasil",
     description:
-      "Tecnologias de bem-estar e possibilidades apresentadas por Williams Costa Leite.",
+      "Tecnologias de bem-estar e possibilidades apresentadas por distribuidores independentes PRIFE.",
     start_url: "/",
     display: "standalone",
     background_color: "#01061b",
