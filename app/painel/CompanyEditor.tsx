@@ -241,7 +241,7 @@ export default function CompanyEditor({
     if (!createdAccess) return;
     await navigator.clipboard.writeText([
       "Acesso Prife VIP",
-      "https://www.prife-brasil.com/login",
+      `https://${createdAccess.hostname}/login`,
       `E-mail: ${createdAccess.email}`,
       `Senha provisória: ${createdAccess.password}`,
       `Subdomínio: https://${createdAccess.hostname}`,
@@ -611,7 +611,7 @@ export default function CompanyEditor({
             <span>E-mail de acesso<strong>{createdAccess.email}</strong></span>
             <span>Senha provisória<strong>{createdAccess.password}</strong></span>
             <span>Subdomínio<strong>{createdAccess.hostname}</strong></span>
-            <span>Página de acesso<strong>www.prife-brasil.com/login</strong></span>
+            <span>Página de acesso<strong>{createdAccess.hostname}/login</strong></span>
           </div>
           <button className={styles.createSubmit} type="button" onClick={copyCreatedAccess}>{credentialsCopied ? "Acesso copiado ✓" : "Copiar dados de acesso"}</button>
           <button className={styles.secondaryModalButton} type="button" onClick={closeCreateCompany}>Concluir</button>
