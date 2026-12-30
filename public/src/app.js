@@ -1,5 +1,5 @@
 import {
-  copy,
+  copy as baseCopy,
   galleryImages as defaultGalleryImages,
   languages,
   products,
@@ -48,6 +48,14 @@ const socialHandle = (value, fallback) => {
 const ownerName = String(tenantSite.owner_name || "Williams Costa Leite").trim();
 const zoomMeetingUrl = "https://us06web.zoom.us/j/7987553820";
 const ownerFirstName = ownerName.split(/\s+/)[0] || "Williams";
+// Os textos padrão citam o Williams; em cada subdomínio eles passam a citar o distribuidor dono da página.
+const personalizeTree = (value) => {
+  if (typeof value === "string") return personalized(value);
+  if (Array.isArray(value)) return value.map(personalizeTree);
+  if (value && Object.getPrototypeOf(value) === Object.prototype) return Object.fromEntries(Object.entries(value).map(([key, item]) => [key, personalizeTree(item)]));
+  return value;
+};
+const copy = personalizeTree(baseCopy);
 const browserHostname = String(window.location.hostname || "").toLowerCase().replace(/^www\./, "");
 const isPrimaryHostname = browserHostname === "prife-brasil.com" || browserHostname.endsWith(".chatgpt.site");
 const isPrimaryTenant = isPrimaryHostname || !tenantSite.slug || tenantSite.slug === "williams";
@@ -750,8 +758,8 @@ function render() {
     line2: String(visualTexts.faqTitleLine2 || "").trim() || t.faq.line2,
     text: String(visualTexts.faqDescription || "").trim() || t.faq.text,
     items: t.faq.items.map(([question, answer], index) => [
-      String(visualTexts[`faqQuestion${index + 1}`] || "").trim() || question,
-      String(visualTexts[`faqAnswer${index + 1}`] || "").trim() || answer,
+      personalized(visualTexts[`faqQuestion${index + 1}`]).trim() || question,
+      personalized(visualTexts[`faqAnswer${index + 1}`]).trim() || answer,
     ]),
   };
   const currentLanguage = languages.find((item) => item.code === language);

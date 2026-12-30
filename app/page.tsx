@@ -20,9 +20,9 @@ const products: [string, string, number][] = [
   ["Scalar Energy Shield", "Discos com a tecnologia de energia escalar da Prife, em estojo premium.", 350],
 ];
 
-const faq = [
+const buildFaq = (ownerName: string) => [
   ["O que é a Prife?", "A Prife é uma empresa internacional com um ecossistema de produtos voltados ao bem-estar, tecnologia e estilo de vida."],
-  ["Como conhecer os produtos?", "Solicite uma apresentação personalizada com Williams Costa Leite para conhecer as características de cada linha."],
+  ["Como conhecer os produtos?", `Solicite uma apresentação personalizada com ${ownerName} para conhecer as características de cada linha.`],
   ["Existe oportunidade de negócio?", "A Prife também possui um modelo de empreendedorismo. Detalhes, regras e condições são apresentados individualmente."],
   ["Este é o site oficial da Prife?", "Não. Este site é mantido por distribuidores independentes PRIFE no Brasil. O site oficial da empresa é o da Prife International."],
   ["Como comprar o iTeraCare no Brasil?", "Fale com o distribuidor independente deste site pelo WhatsApp. Ele explica os modelos, as condições atuais e o processo de pedido."],
@@ -47,6 +47,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title: { absolute: title },
     description,
+    authors: [{ name: ownerName }],
+    creator: ownerName,
+    keywords: [businessName, ownerName, "Prife Brasil", "iTeraCare", "tecnologias de bem-estar", ...products.map(([name]) => name), "distribuidor independente Prife", "como ser distribuidor Prife", "iTeraCare preço", "empreendedorismo"],
     alternates: { canonical: origin },
     openGraph: {
       type: "website",
@@ -64,7 +67,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   // Começa a baixar o script da página junto com o HTML (antes ele só era pedido depois do React carregar).
-  preloadModule("/src/app.js?v=131", { as: "script" });
+  preloadModule("/src/app.js?v=132", { as: "script" });
   preloadModule("/src/content.js?v=114", { as: "script" });
   const [resolution, origin] = await Promise.all([resolveCurrentTenantSite(), currentPublicOrigin()]);
   if (resolution.unavailable) {
@@ -83,6 +86,7 @@ export default async function Home() {
   const standardVisual = await getStandardVisualSettings(tenant);
   const ownerName = tenant?.owner_name || "Williams Costa Leite";
   const ownerFirstName = ownerName.split(/\s+/)[0] || "Williams";
+  const faq = buildFaq(ownerName);
   const role = tenant?.leader_role || "Líder de Expansão";
   const description = tenant?.description || "Conheça a Prife Brasil, suas tecnologias de bem-estar e as possibilidades do mercado de tecnologias de bem-estar.";
   const portrait = tenant?.leader_image_url || (tenant?.slug && tenant.slug !== "williams" ? "/brand/prife-brasil-original.png" : "/brand/williams-costa-leite.webp");
