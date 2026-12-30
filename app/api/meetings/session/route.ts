@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 import { createDailyMeetingToken, getOrCreateDailyRoom, MEETING_SESSION_SECONDS, normalizeMeetingSlug, recordingPasswordIsValid } from "../../../lib/meetings";
 import { getAuthenticatedContext } from "../../../lib/supabase/access";
+import { canStreamToYoutube } from "../../../lib/youtube-live";
 
 export async function POST(request: Request) {
   const context = await getAuthenticatedContext();
@@ -51,6 +52,7 @@ export async function POST(request: Request) {
       durationSeconds: MEETING_SESSION_SECONDS,
       room: room.roomName,
       recordingEnabled: enableRecording,
+      canStreamToYoutube: canStreamToYoutube(slug, context.isAdmin, membership?.role),
     });
   } catch {
     return NextResponse.json({ error: "Não foi possível preparar ou autorizar a sala Daily." }, { status: 502 });
