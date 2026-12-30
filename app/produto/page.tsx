@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 export default async function ProductCapturePage() {
   const tenant = await getCurrentTenantSiteProfile();
   const ownerName = tenant?.owner_name || "Williams Costa Leite";
-  const leaderImage = tenant?.leader_image_url || "/brand/williams-costa-leite.webp";
+  const leaderImage = tenant?.leader_image_url || (tenant?.slug && tenant.slug !== "williams" ? "/brand/prife-brasil-original.png" : "/brand/williams-costa-leite.webp");
 
   return <CapturePage variant="product" ownerName={ownerName} whatsappNumber={internationalWhatsAppNumber(tenant)} leaderImage={leaderImage} />;
 }

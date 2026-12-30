@@ -1,8 +1,8 @@
 export const siteConfig = {
   whatsappNumber: "5544998847361",
   whatsappDisplay: "+55 44 99884-7361",
-  instagramUrl: "https://www.instagram.com/wr.creative.digital/",
-  instagramHandle: "@wr.creative.digital",
+  instagramUrl: "https://www.instagram.com/wragenciacriativa/",
+  instagramHandle: "@wragenciacriativa",
   youtubeUrl: "https://www.youtube.com/@iTERACARE-BR",
   youtubeHandle: "@iTERACARE-BR",
   vipUrl: "https://prifevip.com/login",

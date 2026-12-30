@@ -4,7 +4,7 @@ import AppBootstrap from "./AppBootstrap";
 import { requestPublicOrigin } from "./lib/public-origin";
 import ITeraAssistant from "./components/ITeraAssistant";
 import LaunchPopup from "./components/LaunchPopup";
-import { getCurrentTenantSiteProfile, getStandardVisualSettings, internationalWhatsAppNumber, publicProfileScript, resolveCurrentTenantSite } from "./lib/tenant-site";
+import { getStandardVisualSettings, internationalWhatsAppNumber, publicProfileScript, resolveCurrentTenantSite } from "./lib/tenant-site";
 
 const products: [string, string, number][] = [
   ["iTeraCare Classic Plus", "Tecnologia de terahertz em um aparelho de design premium para a rotina de bem-estar.", 4500],
@@ -35,7 +35,9 @@ export const revalidate = 0;
 const currentPublicOrigin = requestPublicOrigin;
 
 export async function generateMetadata(): Promise<Metadata> {
-  const [tenant, origin] = await Promise.all([getCurrentTenantSiteProfile(), currentPublicOrigin()]);
+  const [resolution, origin] = await Promise.all([resolveCurrentTenantSite(), currentPublicOrigin()]);
+  if (resolution.unavailable) return {};
+  const tenant = resolution.profile;
   const businessName = tenant?.business_name || "Prife Brasil";
   const ownerName = tenant?.owner_name || "Williams Costa Leite";
   const isPrimary = !tenant?.slug || tenant.slug === "williams";
@@ -67,8 +69,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function Home() {
   // Começa a baixar o script da página junto com o HTML (antes ele só era pedido depois do React carregar).
-  preloadModule("/src/app.js?v=132", { as: "script" });
-  preloadModule("/src/content.js?v=114", { as: "script" });
+  preloadModule("/src/app.js?v=133", { as: "script" });
+  preloadModule("/src/content.js?v=115", { as: "script" });
   const [resolution, origin] = await Promise.all([resolveCurrentTenantSite(), currentPublicOrigin()]);
   if (resolution.unavailable) {
     return (
