@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useSiteLanguage } from "../lib/site-language";
 import styles from "./MeetingRoom.module.css";
+import YouTubeLive from "./YouTubeLive";
 
 export default function MeetingRoom({ userDisplayName, canViewRecordingPassword }: { userDisplayName: string; canViewRecordingPassword: boolean }) {
   const language = useSiteLanguage();
@@ -31,6 +32,7 @@ export default function MeetingRoom({ userDisplayName, canViewRecordingPassword 
     },
   }[language];
   const [roomUrl, setRoomUrl] = useState("");
+  const [canStream, setCanStream] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [expiresAt, setExpiresAt] = useState<number | null>(null);
@@ -71,8 +73,9 @@ export default function MeetingRoom({ userDisplayName, canViewRecordingPassword 
         headers: enableRecording ? { "Content-Type": "application/json" } : undefined,
         body: enableRecording ? JSON.stringify({ recordingPassword }) : undefined,
       });
-      const data = await response.json() as { url?: string; expiresAt?: number; error?: string };
+      const data = await response.json() as { url?: string; expiresAt?: number; error?: string; canStreamToYoutube?: boolean };
       if (!response.ok || !data.url) throw new Error(data.error || copy.error);
+      setCanStream(data.canStreamToYoutube === true);
       setRoomUrl(data.url);
       setExpiresAt(Number(data.expiresAt));
     } catch (requestError) {
@@ -146,6 +149,7 @@ export default function MeetingRoom({ userDisplayName, canViewRecordingPassword 
         <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 19a6 6 0 0 0-12 0M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm9-4v6m-3-3h6" /></svg>
         <span>{inviteLoading ? copy.preparingInvite : copy.invite}</span>
       </button>}
+      {canStream && <YouTubeLive language={language} />}
       {inviteError && <div className={styles.roomError} role="alert">{inviteError}</div>}{invitePanel}
       <iframe src={roomUrl} allow="camera; microphone; fullscreen; display-capture; autoplay" title={copy.live} />
     </section>}
